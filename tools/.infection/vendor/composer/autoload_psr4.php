@@ -33,6 +33,7 @@ return array(
     'Infection\\AbstractTestFramework\\' => array($vendorDir . '/infection/abstract-testframework-adapter/src'),
     'Infection\\' => array($vendorDir . '/infection/infection/src'),
     'Fidry\\CpuCoreCounter\\' => array($vendorDir . '/fidry/cpu-core-counter/src'),
+    'Ergebnis\\AgentDetector\\' => array($vendorDir . '/ergebnis/agent-detector/src'),
     'DuoClock\\' => array($vendorDir . '/sanmai/duoclock/src'),
     'DIContainer\\' => array($vendorDir . '/sanmai/di-container/src'),
     'Composer\\XdebugHandler\\' => array($vendorDir . '/composer/xdebug-handler/src'),
