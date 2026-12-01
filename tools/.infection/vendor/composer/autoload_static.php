@@ -154,6 +154,10 @@ class ComposerStaticInitfe64c390af650a7482af51c398c2c18a
         array (
             'Fidry\\CpuCoreCounter\\' => 21,
         ),
+        'E' =>
+        array (
+            'Ergebnis\\AgentDetector\\' => 23,
+        ),
         'D' =>
         array (
             'DuoClock\\' => 9,
@@ -275,6 +279,10 @@ class ComposerStaticInitfe64c390af650a7482af51c398c2c18a
         'Fidry\\CpuCoreCounter\\' =>
         array (
             0 => __DIR__ . '/..' . '/fidry/cpu-core-counter/src',
+        ),
+        'Ergebnis\\AgentDetector\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/ergebnis/agent-detector/src',
         ),
         'DuoClock\\' =>
         array (
