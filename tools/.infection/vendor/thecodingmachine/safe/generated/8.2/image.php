@@ -23,6 +23,24 @@ function getimagesize(string $filename, ?array &$image_info = null): ?array
 
 
 /**
+ * @param string $string
+ * @param array|null $image_info
+ * @return array{0: 0|positive-int, 1: 0|positive-int, 2: int, 3: string, mime: string, channels: int, bits: int}|null
+ * @throws ImageException
+ *
+ */
+function getimagesizefromstring(string $string, ?array &$image_info = null): ?array
+{
+    error_clear_last();
+    $safeResult = \getimagesizefromstring($string, $image_info);
+    if ($safeResult === false) {
+        throw ImageException::createFromPhpError();
+    }
+    return $safeResult;
+}
+
+
+/**
  * @param int $image_type
  * @param bool $include_dot
  * @return string
@@ -66,7 +84,7 @@ function imageaffine(\GdImage $image, array $affine, ?array $clip = null): \GdIm
 /**
  * @param array $matrix1
  * @param array $matrix2
- * @return array{0:float,1:float,2:float,3:float,4:float,5:float}
+ * @return list{float,float,float,float,float,float}
  * @throws ImageException
  *
  */
@@ -84,7 +102,7 @@ function imageaffinematrixconcat(array $matrix1, array $matrix2): array
 /**
  * @param int $type
  * @param array|float $options
- * @return array{0:float,1:float,2:float,3:float,4:float,5:float}
+ * @return list{float,float,float,float,float,float}
  * @throws ImageException
  *
  */
@@ -239,6 +257,47 @@ function imagecharup(\GdImage $image, int $font, int $x, int $y, string $char, i
     if ($safeResult === false) {
         throw ImageException::createFromPhpError();
     }
+}
+
+
+/**
+ * @param \GdImage $image
+ * @param int $red
+ * @param int $green
+ * @param int $blue
+ * @return int
+ * @throws ImageException
+ *
+ */
+function imagecolorallocate(\GdImage $image, int $red, int $green, int $blue): int
+{
+    error_clear_last();
+    $safeResult = \imagecolorallocate($image, $red, $green, $blue);
+    if ($safeResult === false) {
+        throw ImageException::createFromPhpError();
+    }
+    return $safeResult;
+}
+
+
+/**
+ * @param \GdImage $image
+ * @param int $red
+ * @param int $green
+ * @param int $blue
+ * @param int $alpha
+ * @return int
+ * @throws ImageException
+ *
+ */
+function imagecolorallocatealpha(\GdImage $image, int $red, int $green, int $blue, int $alpha): int
+{
+    error_clear_last();
+    $safeResult = \imagecolorallocatealpha($image, $red, $green, $blue, $alpha);
+    if ($safeResult === false) {
+        throw ImageException::createFromPhpError();
+    }
+    return $safeResult;
 }
 
 

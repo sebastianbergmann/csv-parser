@@ -23,6 +23,24 @@ function getimagesize(string $filename, ?array &$image_info = null): ?array
 
 
 /**
+ * @param string $string
+ * @param array|null $image_info
+ * @return array{0: 0|positive-int, 1: 0|positive-int, 2: int, 3: string, mime: string, channels: int, bits: int}|null
+ * @throws ImageException
+ *
+ */
+function getimagesizefromstring(string $string, ?array &$image_info = null): ?array
+{
+    error_clear_last();
+    $safeResult = \getimagesizefromstring($string, $image_info);
+    if ($safeResult === false) {
+        throw ImageException::createFromPhpError();
+    }
+    return $safeResult;
+}
+
+
+/**
  * @param int $image_type
  * @param bool $include_dot
  * @return string
@@ -66,7 +84,7 @@ function imageaffine(\GdImage $image, array $affine, ?array $clip = null): \GdIm
 /**
  * @param array $matrix1
  * @param array $matrix2
- * @return array{0:float,1:float,2:float,3:float,4:float,5:float}
+ * @return list{float,float,float,float,float,float}
  * @throws ImageException
  *
  */
@@ -84,7 +102,7 @@ function imageaffinematrixconcat(array $matrix1, array $matrix2): array
 /**
  * @param int $type
  * @param array|float $options
- * @return array{0:float,1:float,2:float,3:float,4:float,5:float}
+ * @return list{float,float,float,float,float,float}
  * @throws ImageException
  *
  */
@@ -102,32 +120,28 @@ function imageaffinematrixget(int $type, $options): array
 /**
  * @param \GdImage $image
  * @param bool $enable
- * @throws ImageException
+ * @return bool
  *
  */
-function imagealphablending(\GdImage $image, bool $enable): void
+function imagealphablending(\GdImage $image, bool $enable): bool
 {
     error_clear_last();
     $safeResult = \imagealphablending($image, $enable);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
 /**
  * @param \GdImage $image
  * @param bool $enable
- * @throws ImageException
+ * @return bool
  *
  */
-function imageantialias(\GdImage $image, bool $enable): void
+function imageantialias(\GdImage $image, bool $enable): bool
 {
     error_clear_last();
     $safeResult = \imageantialias($image, $enable);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -140,16 +154,14 @@ function imageantialias(\GdImage $image, bool $enable): void
  * @param int $start_angle
  * @param int $end_angle
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagearc(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $start_angle, int $end_angle, int $color): void
+function imagearc(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $start_angle, int $end_angle, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagearc($image, $center_x, $center_y, $width, $height, $start_angle, $end_angle, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -209,16 +221,14 @@ function imagebmp(\GdImage $image, $file = null, bool $compressed = true): void
  * @param int $y
  * @param string $char
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagechar(\GdImage $image, int $font, int $x, int $y, string $char, int $color): void
+function imagechar(\GdImage $image, int $font, int $x, int $y, string $char, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagechar($image, $font, $x, $y, $char, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -229,16 +239,55 @@ function imagechar(\GdImage $image, int $font, int $x, int $y, string $char, int
  * @param int $y
  * @param string $char
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecharup(\GdImage $image, int $font, int $x, int $y, string $char, int $color): void
+function imagecharup(\GdImage $image, int $font, int $x, int $y, string $char, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagecharup($image, $font, $x, $y, $char, $color);
+    return $safeResult;
+}
+
+
+/**
+ * @param \GdImage $image
+ * @param int $red
+ * @param int $green
+ * @param int $blue
+ * @return int
+ * @throws ImageException
+ *
+ */
+function imagecolorallocate(\GdImage $image, int $red, int $green, int $blue): int
+{
+    error_clear_last();
+    $safeResult = \imagecolorallocate($image, $red, $green, $blue);
     if ($safeResult === false) {
         throw ImageException::createFromPhpError();
     }
+    return $safeResult;
+}
+
+
+/**
+ * @param \GdImage $image
+ * @param int $red
+ * @param int $green
+ * @param int $blue
+ * @param int $alpha
+ * @return int
+ * @throws ImageException
+ *
+ */
+function imagecolorallocatealpha(\GdImage $image, int $red, int $green, int $blue, int $alpha): int
+{
+    error_clear_last();
+    $safeResult = \imagecolorallocatealpha($image, $red, $green, $blue, $alpha);
+    if ($safeResult === false) {
+        throw ImageException::createFromPhpError();
+    }
+    return $safeResult;
 }
 
 
@@ -264,32 +313,28 @@ function imagecolorat(\GdImage $image, int $x, int $y): int
 /**
  * @param \GdImage $image
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecolordeallocate(\GdImage $image, int $color): void
+function imagecolordeallocate(\GdImage $image, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagecolordeallocate($image, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
 /**
  * @param \GdImage $image1
  * @param \GdImage $image2
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecolormatch(\GdImage $image1, \GdImage $image2): void
+function imagecolormatch(\GdImage $image1, \GdImage $image2): bool
 {
     error_clear_last();
     $safeResult = \imagecolormatch($image1, $image2);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -354,16 +399,14 @@ function imageconvolution(\GdImage $image, array $matrix, float $divisor, float 
  * @param int $src_y
  * @param int $src_width
  * @param int $src_height
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecopy(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $src_width, int $src_height): void
+function imagecopy(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $src_width, int $src_height): bool
 {
     error_clear_last();
     $safeResult = \imagecopy($dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $src_width, $src_height);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -377,16 +420,14 @@ function imagecopy(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $ds
  * @param int $src_width
  * @param int $src_height
  * @param int $pct
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecopymerge(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $src_width, int $src_height, int $pct): void
+function imagecopymerge(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $src_width, int $src_height, int $pct): bool
 {
     error_clear_last();
     $safeResult = \imagecopymerge($dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $src_width, $src_height, $pct);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -400,16 +441,14 @@ function imagecopymerge(\GdImage $dst_image, \GdImage $src_image, int $dst_x, in
  * @param int $src_width
  * @param int $src_height
  * @param int $pct
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecopymergegray(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $src_width, int $src_height, int $pct): void
+function imagecopymergegray(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $src_width, int $src_height, int $pct): bool
 {
     error_clear_last();
     $safeResult = \imagecopymergegray($dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $src_width, $src_height, $pct);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -424,16 +463,14 @@ function imagecopymergegray(\GdImage $dst_image, \GdImage $src_image, int $dst_x
  * @param int $dst_height
  * @param int $src_width
  * @param int $src_height
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecopyresampled(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $dst_width, int $dst_height, int $src_width, int $src_height): void
+function imagecopyresampled(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $dst_width, int $dst_height, int $src_width, int $src_height): bool
 {
     error_clear_last();
     $safeResult = \imagecopyresampled($dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $dst_width, $dst_height, $src_width, $src_height);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -448,16 +485,14 @@ function imagecopyresampled(\GdImage $dst_image, \GdImage $src_image, int $dst_x
  * @param int $dst_height
  * @param int $src_width
  * @param int $src_height
- * @throws ImageException
+ * @return bool
  *
  */
-function imagecopyresized(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $dst_width, int $dst_height, int $src_width, int $src_height): void
+function imagecopyresized(\GdImage $dst_image, \GdImage $src_image, int $dst_x, int $dst_y, int $src_x, int $src_y, int $dst_width, int $dst_height, int $src_width, int $src_height): bool
 {
     error_clear_last();
     $safeResult = \imagecopyresized($dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $dst_width, $dst_height, $src_width, $src_height);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -784,31 +819,27 @@ function imagecropauto(\GdImage $image, int $mode = IMG_CROP_DEFAULT, float $thr
  * @param int $x2
  * @param int $y2
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagedashedline(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): void
+function imagedashedline(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagedashedline($image, $x1, $y1, $x2, $y2, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
 /**
  * @param \GdImage $image
- * @throws ImageException
+ * @return bool
  *
  */
-function imagedestroy(\GdImage $image): void
+function imagedestroy(\GdImage $image): bool
 {
     error_clear_last();
     $safeResult = \imagedestroy($image);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -819,16 +850,14 @@ function imagedestroy(\GdImage $image): void
  * @param int $width
  * @param int $height
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imageellipse(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $color): void
+function imageellipse(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $color): bool
 {
     error_clear_last();
     $safeResult = \imageellipse($image, $center_x, $center_y, $width, $height, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -837,16 +866,14 @@ function imageellipse(\GdImage $image, int $center_x, int $center_y, int $width,
  * @param int $x
  * @param int $y
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagefill(\GdImage $image, int $x, int $y, int $color): void
+function imagefill(\GdImage $image, int $x, int $y, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagefill($image, $x, $y, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -860,16 +887,14 @@ function imagefill(\GdImage $image, int $x, int $y, int $color): void
  * @param int $end_angle
  * @param int $color
  * @param int $style
- * @throws ImageException
+ * @return bool
  *
  */
-function imagefilledarc(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $start_angle, int $end_angle, int $color, int $style): void
+function imagefilledarc(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $start_angle, int $end_angle, int $color, int $style): bool
 {
     error_clear_last();
     $safeResult = \imagefilledarc($image, $center_x, $center_y, $width, $height, $start_angle, $end_angle, $color, $style);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -880,16 +905,14 @@ function imagefilledarc(\GdImage $image, int $center_x, int $center_y, int $widt
  * @param int $width
  * @param int $height
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagefilledellipse(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $color): void
+function imagefilledellipse(\GdImage $image, int $center_x, int $center_y, int $width, int $height, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagefilledellipse($image, $center_x, $center_y, $width, $height, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -900,16 +923,14 @@ function imagefilledellipse(\GdImage $image, int $center_x, int $center_y, int $
  * @param int $x2
  * @param int $y2
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagefilledrectangle(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): void
+function imagefilledrectangle(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagefilledrectangle($image, $x1, $y1, $x2, $y2, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -919,16 +940,14 @@ function imagefilledrectangle(\GdImage $image, int $x1, int $y1, int $x2, int $y
  * @param int $y
  * @param int $border_color
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagefilltoborder(\GdImage $image, int $x, int $y, int $border_color, int $color): void
+function imagefilltoborder(\GdImage $image, int $x, int $y, int $border_color, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagefilltoborder($image, $x, $y, $border_color, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -956,16 +975,14 @@ function imagefilter(\GdImage $image, int $filter, int ...$args): void
 /**
  * @param \GdImage $image
  * @param int $mode
- * @throws ImageException
+ * @return bool
  *
  */
-function imageflip(\GdImage $image, int $mode): void
+function imageflip(\GdImage $image, int $mode): bool
 {
     error_clear_last();
     $safeResult = \imageflip($image, $mode);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1019,16 +1036,14 @@ function imagefttext(\GdImage $image, float $size, float $angle, int $x, int $y,
  * @param \GdImage $image
  * @param float $input_gamma
  * @param float $output_gamma
- * @throws ImageException
+ * @return bool
  *
  */
-function imagegammacorrect(\GdImage $image, float $input_gamma, float $output_gamma): void
+function imagegammacorrect(\GdImage $image, float $input_gamma, float $output_gamma): bool
 {
     error_clear_last();
     $safeResult = \imagegammacorrect($image, $input_gamma, $output_gamma);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1158,16 +1173,14 @@ function imagejpeg(\GdImage $image, $file = null, int $quality = -1): void
 /**
  * @param \GdImage $image
  * @param int $effect
- * @throws ImageException
+ * @return bool
  *
  */
-function imagelayereffect(\GdImage $image, int $effect): void
+function imagelayereffect(\GdImage $image, int $effect): bool
 {
     error_clear_last();
     $safeResult = \imagelayereffect($image, $effect);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1178,16 +1191,14 @@ function imagelayereffect(\GdImage $image, int $effect): void
  * @param int $x2
  * @param int $y2
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imageline(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): void
+function imageline(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): bool
 {
     error_clear_last();
     $safeResult = \imageline($image, $x1, $y1, $x2, $y2, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1241,16 +1252,14 @@ function imagepng(\GdImage $image, $file = null, int $quality = -1, int $filters
  * @param int $x2
  * @param int $y2
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagerectangle(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): void
+function imagerectangle(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagerectangle($image, $x1, $y1, $x2, $y2, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1259,7 +1268,6 @@ function imagerectangle(\GdImage $image, int $x1, int $y1, int $x2, int $y2, int
  * @param int|null $resolution_x
  * @param int|null $resolution_y
  * @return mixed
- * @throws ImageException
  *
  */
 function imageresolution(\GdImage $image, ?int $resolution_x = null, ?int $resolution_y = null)
@@ -1271,9 +1279,6 @@ function imageresolution(\GdImage $image, ?int $resolution_x = null, ?int $resol
         $safeResult = \imageresolution($image, $resolution_x);
     } else {
         $safeResult = \imageresolution($image);
-    }
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
     }
     return $safeResult;
 }
@@ -1301,16 +1306,14 @@ function imagerotate(\GdImage $image, float $angle, int $background_color): \GdI
 /**
  * @param \GdImage $image
  * @param bool $enable
- * @throws ImageException
+ * @return bool
  *
  */
-function imagesavealpha(\GdImage $image, bool $enable): void
+function imagesavealpha(\GdImage $image, bool $enable): bool
 {
     error_clear_last();
     $safeResult = \imagesavealpha($image, $enable);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1337,16 +1340,14 @@ function imagescale(\GdImage $image, int $width, int $height = -1, int $mode = I
 /**
  * @param \GdImage $image
  * @param \GdImage $brush
- * @throws ImageException
+ * @return bool
  *
  */
-function imagesetbrush(\GdImage $image, \GdImage $brush): void
+function imagesetbrush(\GdImage $image, \GdImage $brush): bool
 {
     error_clear_last();
     $safeResult = \imagesetbrush($image, $brush);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1356,16 +1357,14 @@ function imagesetbrush(\GdImage $image, \GdImage $brush): void
  * @param int $y1
  * @param int $x2
  * @param int $y2
- * @throws ImageException
+ * @return bool
  *
  */
-function imagesetclip(\GdImage $image, int $x1, int $y1, int $x2, int $y2): void
+function imagesetclip(\GdImage $image, int $x1, int $y1, int $x2, int $y2): bool
 {
     error_clear_last();
     $safeResult = \imagesetclip($image, $x1, $y1, $x2, $y2);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1390,16 +1389,14 @@ function imagesetinterpolation(\GdImage $image, int $method = IMG_BILINEAR_FIXED
  * @param int $x
  * @param int $y
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagesetpixel(\GdImage $image, int $x, int $y, int $color): void
+function imagesetpixel(\GdImage $image, int $x, int $y, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagesetpixel($image, $x, $y, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1422,32 +1419,28 @@ function imagesetstyle(\GdImage $image, array $style): void
 /**
  * @param \GdImage $image
  * @param int $thickness
- * @throws ImageException
+ * @return bool
  *
  */
-function imagesetthickness(\GdImage $image, int $thickness): void
+function imagesetthickness(\GdImage $image, int $thickness): bool
 {
     error_clear_last();
     $safeResult = \imagesetthickness($image, $thickness);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
 /**
  * @param \GdImage $image
  * @param \GdImage $tile
- * @throws ImageException
+ * @return bool
  *
  */
-function imagesettile(\GdImage $image, \GdImage $tile): void
+function imagesettile(\GdImage $image, \GdImage $tile): bool
 {
     error_clear_last();
     $safeResult = \imagesettile($image, $tile);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1458,16 +1451,14 @@ function imagesettile(\GdImage $image, \GdImage $tile): void
  * @param int $y
  * @param string $string
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagestring(\GdImage $image, int $font, int $x, int $y, string $string, int $color): void
+function imagestring(\GdImage $image, int $font, int $x, int $y, string $string, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagestring($image, $font, $x, $y, $string, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 
@@ -1478,16 +1469,14 @@ function imagestring(\GdImage $image, int $font, int $x, int $y, string $string,
  * @param int $y
  * @param string $string
  * @param int $color
- * @throws ImageException
+ * @return bool
  *
  */
-function imagestringup(\GdImage $image, int $font, int $x, int $y, string $string, int $color): void
+function imagestringup(\GdImage $image, int $font, int $x, int $y, string $string, int $color): bool
 {
     error_clear_last();
     $safeResult = \imagestringup($image, $font, $x, $y, $string, $color);
-    if ($safeResult === false) {
-        throw ImageException::createFromPhpError();
-    }
+    return $safeResult;
 }
 
 

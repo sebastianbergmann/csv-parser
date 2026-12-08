@@ -5,6 +5,23 @@ namespace Safe;
 use Safe\Exceptions\PcntlException;
 
 /**
+ * @param string $path
+ * @param array $args
+ * @param array $env_vars
+ * @throws PcntlException
+ *
+ */
+function pcntl_exec(string $path, array $args = [], array $env_vars = []): void
+{
+    error_clear_last();
+    $safeResult = \pcntl_exec($path, $args, $env_vars);
+    if ($safeResult === false) {
+        throw PcntlException::createFromPhpError();
+    }
+}
+
+
+/**
  * @param int|null $process_id
  * @return array
  * @throws PcntlException
@@ -64,6 +81,28 @@ function pcntl_setcpuaffinity(?int $process_id = null, array $cpu_ids = []): voi
         $safeResult = \pcntl_setcpuaffinity($process_id);
     } else {
         $safeResult = \pcntl_setcpuaffinity();
+    }
+    if ($safeResult === false) {
+        throw PcntlException::createFromPhpError();
+    }
+}
+
+
+/**
+ * @param int|null $process_id
+ * @param int $nstype
+ * @throws PcntlException
+ *
+ */
+function pcntl_setns(?int $process_id = null, int $nstype = CLONE_NEWNET): void
+{
+    error_clear_last();
+    if ($nstype !== CLONE_NEWNET) {
+        $safeResult = \pcntl_setns($process_id, $nstype);
+    } elseif ($process_id !== null) {
+        $safeResult = \pcntl_setns($process_id);
+    } else {
+        $safeResult = \pcntl_setns();
     }
     if ($safeResult === false) {
         throw PcntlException::createFromPhpError();
@@ -177,4 +216,19 @@ function pcntl_sigwaitinfo(array $signals, ?array &$info = []): int
         throw PcntlException::createFromPhpError();
     }
     return $safeResult;
+}
+
+
+/**
+ * @param int $flags
+ * @throws PcntlException
+ *
+ */
+function pcntl_unshare(int $flags): void
+{
+    error_clear_last();
+    $safeResult = \pcntl_unshare($flags);
+    if ($safeResult === false) {
+        throw PcntlException::createFromPhpError();
+    }
 }
