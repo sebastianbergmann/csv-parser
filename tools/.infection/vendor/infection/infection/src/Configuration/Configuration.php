@@ -52,9 +52,8 @@ use Webmozart\Assert\Assert;
 
 /**
  * @internal
- * @final
  */
-readonly class Configuration
+final readonly class Configuration
 {
     private const array LOG_VERBOSITY = [
         'all',
@@ -156,7 +155,7 @@ readonly class Configuration
     private function parseStaticAnalysisToolOptions(string $extraOptions): array
     {
         return array_map(
-            static fn ($option): string => '--' . $option,
+            static fn (string $option): string => '--' . $option,
             explode(' --', ltrim($extraOptions, '-')),
         );
     }
