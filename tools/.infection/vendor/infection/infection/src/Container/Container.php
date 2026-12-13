@@ -197,6 +197,8 @@ use Webmozart\Assert\Assert;
 
 /**
  * @internal
+ *
+ * @mago-ignore analysis:unhandled-thrown-type
  */
 final class Container extends DIContainer
 {
@@ -280,7 +282,7 @@ final class Container extends DIContainer
     {
         $container = new self([
             IndexXmlCoverageParser::class => IndexXmlCoverageParserBuilder::class,
-            Tracer::class => static fn (self $container) => new TraceProviderAdapterTracer(
+            Tracer::class => static fn (self $container): TraceProviderAdapterTracer => new TraceProviderAdapterTracer(
                 $container->getTraceProvider(),
             ),
             TraceProvider::class => static fn (self $container): TraceProvider => new CoveredTraceProvider(
@@ -292,7 +294,7 @@ final class Container extends DIContainer
                 $container->getIndexXmlCoverageParser(),
                 $container->getXmlCoverageParser(),
             ),
-            IndexXmlCoverageLocator::class => static fn (self $container) => IndexXmlCoverageLocator::create(
+            IndexXmlCoverageLocator::class => static fn (self $container): IndexXmlCoverageLocator => IndexXmlCoverageLocator::create(
                 $container->getFileSystem(),
                 $container->getConfiguration()->coveragePath,
             ),
@@ -379,7 +381,7 @@ final class Container extends DIContainer
                 [$container->getProjectDir()],
                 $container->getFileSystem(),
             ),
-            JUnitReportLocator::class => static fn (self $container) => JUnitReportLocator::create(
+            JUnitReportLocator::class => static fn (self $container): JUnitReportLocator => JUnitReportLocator::create(
                 $container->getFileSystem(),
                 $container->getConfiguration()->coveragePath,
             ),
@@ -471,7 +473,7 @@ final class Container extends DIContainer
                 $container->getConfiguration()->threadCount,
                 $container->getOutput(),
             ),
-            NodeTraverserFactory::class => static fn (self $container) => new NodeTraverserFactory(
+            NodeTraverserFactory::class => static fn (self $container): NodeTraverserFactory => new NodeTraverserFactory(
                 $container->getSourceLineMatcher(),
                 $container->getLineRangeCalculator(),
                 $container->getConfiguration()->mutateOnlyCoveredCode(),
@@ -575,7 +577,7 @@ final class Container extends DIContainer
                 $container->getTestFramework(),
                 $container->get(MemoizedTestFileDataProvider::class),
             ),
-            StaticAnalysisTestFramework::class => static fn (self $container) => $container->getStaticAnalysisToolFactory()->create(
+            StaticAnalysisTestFramework::class => static fn (self $container): StaticAnalysisTestFramework => $container->getStaticAnalysisToolFactory()->create(
                 $container->getConfiguration()->staticAnalysisTool,
                 $container->getConfiguration()->processTimeout,
             ),

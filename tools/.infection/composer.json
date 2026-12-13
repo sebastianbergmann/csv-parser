@@ -1,6 +1,6 @@
 {
     "require-dev": {
-        "infection/infection": "^0.35.15"
+        "infection/infection": "^0.35.16"
     },
     "config": {
         "allow-plugins": {
