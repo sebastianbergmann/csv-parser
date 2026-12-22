@@ -38,6 +38,12 @@ parameters:
         privateInFinalClass:
             enabled: true
 
+    ignoreErrors:
+        # False positive: the constructor is called from the scope of the parent class (Type::object())
+        -
+            identifier: ergebnis.privateInFinalClass
+            path: src/schema/type/ObjectType.php
+
 includes:
 	- tools/.phpstan/vendor/ergebnis/phpstan-rules/rules.neon
 	- tools/.phpstan/vendor/phpstan/phpstan-deprecation-rules/rules.neon
